@@ -1,0 +1,13 @@
+# Local development and the OCR / extraction steps (the Docker services have their own lists)
+numpy
+opencv-python
+pillow
+pytesseract
+pypdfium2
+watchdog
+torch
+transformers
+Levenshtein
+scikit-learn
+scipy
+pandas

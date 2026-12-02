@@ -1,0 +1,47 @@
+# Start with: docker compose up --build
+x-app-env: &app-env
+  RABBITMQ_USER: ${RABBITMQ_USER:-invoice}
+  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-change-me-please}
+  DB_PATH: /data/invoices.db
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-invoice}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-change-me-please}
+    ports:
+      - "127.0.0.1:15672:15672"   # management page, this computer only
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  ingestion_api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment: *app-env
+    ports:
+      - "127.0.0.1:8000:8000"     # this computer only
+    volumes:
+      - invoice_data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  ml_worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    environment: *app-env
+    volumes:
+      - invoice_data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  invoice_data:

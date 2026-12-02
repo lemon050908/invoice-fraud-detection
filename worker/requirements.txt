@@ -1,0 +1,6 @@
+celery>=5.4,<6
+numpy
+pandas
+scipy
+scikit-learn
+Levenshtein

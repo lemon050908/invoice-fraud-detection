@@ -1,0 +1,23 @@
+{
+  "purchase_orders": [
+    {
+      "po_number": "PO-5001", "vendor_id": "V-100", "currency": "INR",
+      "tax_rate": "0", "shipping_remaining": "0",
+      "lines": [
+        {"line_id": 1, "sku": "CHR-01", "description": "Office Chair", "quantity": "4", "unit_price": "2500.00", "previously_billed": "0"},
+        {"line_id": 2, "sku": "LMP-01", "description": "Desk Lamp", "quantity": "10", "unit_price": "600.00", "previously_billed": "0"},
+        {"line_id": 3, "sku": "PPR-A4", "description": "Printer Paper", "quantity": "20", "unit_price": "250.00", "previously_billed": "0"}
+      ]
+    }
+  ],
+  "goods_receipts": [
+    {
+      "grn_number": "GRN-7001", "po_number": "PO-5001",
+      "lines": [
+        {"line_id": 1, "quantity_received": "4"},
+        {"line_id": 2, "quantity_received": "10"},
+        {"line_id": 3, "quantity_received": "20"}
+      ]
+    }
+  ]
+}

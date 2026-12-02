@@ -1,0 +1,13 @@
+.venv
+.git
+.pytest_cache
+**/__pycache__
+extraction
+ingestion
+tests
+scripts
+samples
+output
+ap_inbox
+docs
+*.log

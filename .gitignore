@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.log
+# generated or large files
+samples/
+output/
+ap_inbox/
+extraction/model/
+*.db
